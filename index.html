@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <!-- 引入font-awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Password Generator</h1>
+        
+        <!-- 密码显示区域 -->
+        <div class="password-container">
+            <input type="text" id="password" readonly>
+            <button id="copy-btn" class="far fa-copy"></button>
+        </div>
+        
+        <!-- 密码长度设置 -->
+        <div class="setting">
+            <label for="length">Password Length: <span id="length-value">12</span></label>
+            <input type="range" id="length" min="4" max="32" value="12">
+        </div>
+        
+        <!-- 字符类型选择 -->
+        <div class="setting">
+            <label>
+                <input type="checkbox" id="uppercase" checked> Include Uppercase (A-Z)
+            </label>
+        </div>
+        <div class="setting">
+            <label>
+                <input type="checkbox" id="lowercase" checked> Include Lowercase (a-z)
+            </label>
+        </div>
+        <div class="setting">
+            <label>
+                <input type="checkbox" id="numbers" checked> Include Numbers (0-9)
+            </label>
+        </div>
+        <div class="setting">
+            <label>
+                <input type="checkbox" id="symbols" checked> Include Symbols (!@#$ etc.)
+            </label>
+        </div>
+        
+        <!-- 强度指示条 -->
+        <div class="strength-container">
+            <p>Strength: <span id="strength-label">Medium</span></p>
+            <div class="strength-meter">
+                <div class="strength-bar" style="width: 70%; background-color: #fbd38d;"></div>
+            </div>
+        </div>
+        
+        <!-- 生成按钮 -->
+        <button id="generate-btn">Generate Password</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
